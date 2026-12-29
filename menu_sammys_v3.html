@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sammy's Barbecue | Menú Digital</title>
+  <meta name="description" content="The Real BBQ! Ahumando desde el 2017. Menú digital de Sammy's Barbecue en Barranquilla." />
+  <meta name="theme-color" content="#0f0f0f" />
+  <style>
+    :root {
+      --bg: #0c0c0d;
+      --surface: #171719;
+      --surface-2: #222226;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f5f5f5;
+      --muted: #a1a1aa;
+      --accent: #e85d04;
+      --accent-2: #ff7b00;
+      --green: #16a34a;
+      --yellow: #eab308;
+      --red: #dc2626;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top center, rgba(232, 93, 4, 0.16), transparent 40%),
+        var(--bg);
+      min-height: 100vh;
+      padding-bottom: 90px;
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    /* ---------- HEADER / HERO ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 16px 18px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(232, 93, 4, 0.22) 0%, rgba(12, 12, 13, 0.95) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-wrap {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: #000;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 28px rgba(232, 93, 4, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-fallback {
+      font-weight: 900;
+      font-size: 16px;
+      color: var(--accent-2);
+      line-height: 1.05;
+      letter-spacing: 0.5px;
+      padding: 8px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent-2);
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+
+    .info-card {
+      max-width: 520px;
+      margin: 0 auto 14px;
+      background: rgba(23, 23, 25, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #e4e4e7;
+    }
+
+    .info-card p + p {
+      margin-top: 4px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(232, 93, 4, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    /* ---------- STICKY TOP BAR (SEARCH + CATEGORIES) ---------- */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(12, 12, 13, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 10px;
+    }
+
+    .sticky-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 36px 10px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .cat-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #d4d4d8;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 12px 24px;
+    }
+
+    .category-section {
+      margin-bottom: 28px;
+      scroll-margin-top: 142px;
+    }
+
+
+    .category-banner {
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 0;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .category-banner:hover {
+      border-color: rgba(255, 123, 0, 0.75);
+    }
+
+    .category-banner-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .category-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      color: #ffd8be;
+      transition: transform 0.22s ease, background 0.15s ease;
+    }
+
+    .category-section.open .category-chevron {
+      transform: rotate(180deg);
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .category-body {
+      display: none;
+      padding-top: 10px;
+    }
+
+    .category-section.open .category-body {
+      display: block;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .toolbar-toggle-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .btn-subtle {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .btn-subtle:active {
+      transform: scale(0.97);
+    }
+
+    .category-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 16px;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(95deg, rgba(232, 93, 4, 0.35) 0%, rgba(23, 23, 25, 0.96) 65%),
+        var(--surface);
+      border: 1px solid rgba(232, 93, 4, 0.35);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .category-banner h2 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .category-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ffd8be;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 123, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .category-note {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: #d4d4d8;
+      margin-bottom: 10px;
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .items-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(232, 93, 4, 0.55);
+    }
+
+    .card:active {
+      transform: scale(0.99);
+    }
+
+    .card.soldout {
+      opacity: 0.48;
+      filter: grayscale(0.6);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .badge-nuevo {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .badge-popular {
+      background: var(--yellow);
+      color: #111;
+    }
+
+    .badge-desc {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .badge-agotado {
+      background: #3f3f46;
+      color: #fff;
+    }
+
+    .card h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin-bottom: 4px;
+      line-height: 1.25;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.06);
+    }
+
+    .price-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .old-price {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .variants-tag {
+      font-size: 11px;
+      color: #ffd8be;
+      font-weight: 700;
+    }
+
+    .btn-add-mini {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(232, 93, 4, 0.18);
+      border: 1px solid rgba(232, 93, 4, 0.5);
+      color: #ffd8be;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      display: none;
+    }
+
+    /* ---------- MODAL ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+      position: relative;
+      animation: slideUp 0.18s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal h3 {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent-2);
+      padding-right: 36px;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: #e4e4e7;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .modal-variants {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .variant-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    /* ---------- FLOATING WHATSAPP BAR ---------- */
+    .float-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 520px;
+      z-index: 50;
+      display: flex;
+      gap: 8px;
+    }
+
+    .float-bar .btn {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      text-align: center;
+      padding: 20px 16px 32px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    footer strong {
+      color: var(--accent-2);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="logo-wrap">
+      <img
+        id="brandLogo"
+        src="https://thissa.store/wp-content/uploads/2025/01/logo-sammys-380x380.png"
+        alt="Sammy's Barbecue"
+        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+      />
+      <div id="logoFallback" class="logo-fallback" style="display:none;">SAMMY'S<br/>BBQ</div>
+    </div>
+
+    <h1>Sammy's Barbecue</h1>
+
+    <div class="info-card">
+      <p>🇨🇴 <strong>The Real BBQ!</strong> 🇺🇸 · Ahumando desde el 2017 · Expertos en Ahumados</p>
+      <p>📅 Mar a Vier 4pm - 10pm &nbsp;|&nbsp; Sáb y Dom 12pm - 10pm</p>
+      <p>📍 Cra 45 # 68-02, Boston · Barranquilla</p>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#menuStart">🔥 Ver Menú</a>
+      <a class="btn btn-secondary" id="mapsBtn" target="_blank" rel="noopener">📍 Cómo Llegar</a>
+      <a class="btn btn-secondary" id="igBtn" target="_blank" rel="noopener">📸 Instagram</a>
+      <a class="btn btn-whatsapp" id="waHeroBtn" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+  </header>
+
+  <div class="sticky-bar" id="menuStart">
+    <div class="sticky-inner">
+      <div class="search-row">
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar costillas, hamburguesas, bebidas..."
+            autocomplete="off"
+          />
+          <button class="search-clear" id="searchClear" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+      </div>
+      <nav class="cat-pills" id="catPills" aria-label="Categorías"></nav>
+      <div class="toolbar-actions">
+        <span id="menuStatusText">Toca una categoría para desplegar</span>
+        <div class="toolbar-toggle-btns">
+          <button type="button" class="btn-subtle" id="expandAllBtn">Abrir todas</button>
+          <button type="button" class="btn-subtle" id="collapseAllBtn">Cerrar todas</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container" id="menuContainer"></main>
+
+  <div class="empty-state" id="emptyState">
+    <p style="font-size:32px; margin-bottom:8px;">🔎</p>
+    <p><strong>No encontramos resultados</strong></p>
+    <p style="font-size:13px; margin-top:4px;">Prueba con otra palabra (ej: costillas, chorizo, pollo, soda).</p>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">✕</button>
+      <div class="badges" id="modalBadges"></div>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div id="modalPriceBlock"></div>
+      <div class="modal-actions">
+        <a class="btn btn-whatsapp" id="modalWaBtn" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="float-bar">
+    <a class="btn btn-whatsapp" id="waFloatBtn" target="_blank" rel="noopener">💬 Hacer pedido por WhatsApp</a>
+  </div>
+
+  <footer>
+    <p><strong>Sammy's Barbecue</strong> · Cra 45 # 68-02, Boston, Barranquilla</p>
+    <p style="margin-top:4px;">Menú digital propio · Sin comisiones ni mensualidades</p>
+  </footer>
+
+  <script>
+    /**
+     * CONFIGURACIÓN RÁPIDA
+     * Cambia el número de WhatsApp (con código de país 57, sin + ni espacios)
+     */
+    const CONFIG = {
+      businessName: "Sammy's Barbecue",
+      whatsappNumber: "573215079671",
+      instagramUrl: "https://www.instagram.com/sammysbarbecue/",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Cra+45+%23+68-02+Boston+Barranquilla",
+    };
+
+    /**
+     * CATÁLOGO COMPLETO (17 CATEGORÍAS)
+     * Para marcar un plato agotado, agrega: soldOut: true
+     * Para ocultar una categoría temporalmente, quítala o déjala vacía.
+     */
+    const MENU_DATA = [
+      {
+        id: "arroces-parrilleros",
+        name: "Arroces Parrilleros",
+        items: [
+          {
+            name: "Sammy’s Signature",
+            price: 29900,
+            desc: "Arroz salteado estilo parrillero con pollo, res, cerdo y salchicha suiza, mezclado con vegetales frescos y maíz dulce, coronado con una costillita BBQ ahumada y acompañado de papas a la francesa."
+          },
+          {
+            name: "Cowboy Grill",
+            price: 25900,
+            desc: "Arroz salteado estilo parrillero con pollo y chorizo ahumado, mezclado con vegetales frescos, coronado con una costillita BBQ ahumada y acompañado de papas a la francesa."
+          }
+        ]
+      },
+      {
+        id: "mini-hamburguesas",
+        name: "3 Mini Hamburguesas + Papas $38.000",
+        note: "Tres mini hamburguesas con toda la actitud, el fuego del carbón y papas a la francesa.",
+        items: [
+          {
+            name: "Trio SPC bbq (3 mini hamburguesas + papas)",
+            price: 38000,
+            badges: ["Nuevo", "Popular"],
+            desc: "🔥 ¡Llegó el Trío SPC BBQ a Sammy’s!\n🍔 Sweet Bacon: dulzura, crocante y el toque de la casa\n🍔 Porteña: directo desde Argentina con chorizo ahumado y chimichurri\n🍔 Clásica: la de siempre con su toque de tocineta como debe ser\nAcompañadas con papas a la francesa 🍟"
+          }
+        ]
+      },
+      {
+        id: "entradas",
+        name: "Entradas",
+        items: [
+          {
+            name: "SAMMYS FRIES",
+            price: 15000,
+            badges: ["Nuevo", "Popular"],
+            desc: "Papas crujientes bañadas en queso mozzarella y tártara ligeramente picante, coronadas con tocineta ahumada, cebollín chino y salsa de la casa."
+          },
+          {
+            name: "Trio SPC bbq (3 mini hamburguesas + papas)",
+            price: 38000,
+            badges: ["Nuevo", "Popular"],
+            desc: "Tres mini hamburguesas (Sweet Bacon, Porteña con chorizo ahumado y chimichurri, y Clásica con tocineta) acompañadas con papas a la francesa."
+          },
+          {
+            name: "Picada de Bollo",
+            price: 9000,
+            desc: ""
+          },
+          {
+            name: "Chorizo de Cerdo",
+            price: 12000,
+            desc: "Chorizo de cerdo asado al carbón con bollo limpio."
+          },
+          {
+            name: "Mazorcas Dulces",
+            price: 21000,
+            desc: "Mazorca dulce con queso y salsa Sammy’s."
+          },
+          {
+            name: "Choripán al Carbón",
+            price: 18000,
+            desc: ""
+          }
+        ]
+      },
+      {
+        id: "combos-ahumados",
+        name: "Combos de Ahumados",
+        items: [
+          {
+            name: "Big BBQ",
+            price: 54000,
+            desc: "Pan artesanal tipo brioche, salsa de la casa, vegetales frescos, carne americana asada al carbón, queso fundido, 1/4 de rack de costillitas BBQ ahumadas, aros de cebolla crispy artesanales, coronada con pan artesanal y más salsa de la casa."
+          },
+          {
+            name: "Combo 1",
+            price: 34000,
+            oldPrice: 42000,
+            discount: "-19%",
+            desc: "Personal: 2 costillas, 1 chorizo artesanal, 1 porción de papas a la francesa, 1 porción de cole slaw, 1 mazorquita dulce."
+          },
+          {
+            name: "Combo 2",
+            price: 39000,
+            oldPrice: 49000,
+            discount: "-20%",
+            desc: "Personal Full: 2 costillas, 1 muslo de pollo, 1 chorizo artesanal, 1 porción de papas a la francesa, 1 porción de cole slaw, 2 mazorquitas dulces."
+          },
+          {
+            name: "Combo 3",
+            price: 72000,
+            oldPrice: 84000,
+            discount: "-14%",
+            desc: "Para Dos: 4 costillas, 1/4 de pollo (2 pzas), 1 chorizo artesanal, 2 porciones de papas a la francesa, 1 porción de cole slaw, 3 mazorquitas dulces."
+          },
+          {
+            name: "Combo 4",
+            price: 119000,
+            oldPrice: 130000,
+            discount: "-8%",
+            desc: "Familiar (3 a 4 personas): 6 costillas, 2 perniles de pollo (4 pzas), 2 chorizos, 3 porciones de papas a la francesa, 2 porciones de cole slaw, 4 mazorquitas dulces."
+          },
+          {
+            name: "Combo rack baby",
+            price: 92000,
+            oldPrice: 175000,
+            discount: "-47%",
+            desc: "1 rack de costillas BBQ ahumadas y 2 porciones de papas francesas."
+          }
+        ]
+      },
+      {
+        id: "costillas",
+        name: "Costillas",
+        note: "Costilla St. Louis americana, ahumada con leña a baja temperatura en cocción lenta y glaseada con salsa BBQ de la casa.",
+        items: [
+          {
+            name: "1/4 de Rack",
+            price: 26000,
+            oldPrice: 42000,
+            discount: "-38%",
+            desc: "3 costillas."
+          },
+          {
+            name: "1/2 Rack",
+            price: 46000,
+            oldPrice: 75000,
+            discount: "-39%",
+            desc: "5 costillas."
+          },
+          {
+            name: "1 Rack (10 costillas)",
+            price: 85000,
+            oldPrice: 143000,
+            discount: "-41%",
+            desc: "10 costillas St. Louis ahumadas."
+          }
+        ]
+      },
+      {
+        id: "sodas-micheladas",
+        name: "Sodas Micheladas",
+        items: [
+          {
+            name: "Soda de cereza",
+            price: 14000,
+            badges: ["Nuevo"],
+            desc: "Con soda Bretaña o soda Hatsu."
+          },
+          {
+            name: "Soda de maracuyá",
+            price: 14000,
+            badges: ["Nuevo"],
+            desc: "Con soda Bretaña o soda Hatsu."
+          }
+        ]
+      },
+      {
+        id: "asados-al-carbon",
+        name: "Asados al Carbón",
+        items: [
+          {
+            name: "Pechuga asada al carbón",
+            price: 27000,
+            desc: "250 gr de pechuga, acompañado de papas a la francesa y ensalada."
+          },
+          {
+            name: "Bondiola de Cerdo",
+            price: 26000,
+            desc: "250 gr de bondiola de cerdo, acompañado de papas a la francesa y ensalada."
+          },
+          {
+            name: "LOMO DE RES",
+            price: 35000,
+            desc: "250 gr de lomo de res, acompañado de papas a la francesa y ensalada."
+          },
+          {
+            name: "Parrillada Sammy's",
+            desc: "Punta gorda, pechuga BBQ, bondiola de cerdo, chorizo artesanal ahumado, papas a la francesa y ensalada.",
+            variants: [
+              { label: "Personal", price: 45000 },
+              { label: "Picada Familiar", price: 95000 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "hamburguesas",
+        name: "Hamburguesas",
+        note: "Todas nuestras hamburguesas vienen acompañadas de papas a la francesa.",
+        items: [
+          {
+            name: "LA CHORI",
+            price: 36000,
+            badges: ["Nuevo"],
+            desc: "Pan tipo brioche, salsa mayo chimi de la casa, carne asada al carbón, queso mozzarella, chorizo artesanal ahumado y cebolla caramelizada."
+          },
+          {
+            name: "Trio SPC bbq (3 mini hamburguesas + papas)",
+            price: 38000,
+            badges: ["Nuevo", "Popular"],
+            desc: "🔥 ¡Llegó el Trío SPC BBQ a Sammy’s!\n🍔 Sweet Bacon: dulzura, crocante y el toque de la casa\n🍔 Porteña: directo desde Argentina con chorizo ahumado y chimichurri\n🍔 Clásica: la de siempre con su toque de tocineta como debe ser\nAcompañadas con papas a la francesa 🍟"
+          },
+          {
+            name: "Hamburguesa Sammy's Clásica",
+            price: 29000,
+            desc: "Pan tipo brioche artesanal sellado a la parrilla, 150gr de carne de res madurada asada al carbón, tocineta ahumada, queso doble crema, lechuga romana, tomate, cebolla y salsas de la casa."
+          },
+          {
+            name: "Sweet Bacon",
+            price: 33000,
+            desc: "Pan tipo brioche artesanal sellado a la parrilla, 150gr de carne de res madurada asada al carbón, mermelada de tocineta ahumada, crispy onion, queso doble crema, lechuga romana, tomate y salsas de la casa."
+          },
+          {
+            name: "RIB MASTER",
+            price: 39000,
+            badges: ["Nuevo", "Popular"],
+            desc: "Pan brioche artesanal sellado a la parrilla y nuestra icónica salsa de la casa. Carne de res 100% seleccionada y asada al carbón, queso cheddar fundido, generosa montaña de Pulled Pork de costilla ahumada, glaseado 'Candy' y cebollita crispy."
+          },
+          {
+            name: "HONEY BACON",
+            price: 33000,
+            badges: ["Nuevo", "Popular"],
+            desc: "Pan artesanal tipo brioche, lechuga crespa, carne 100% de res asada al carbón, queso mozzarella fundido, cebolla caramelizada en miel de panela y azúcar morena flambeada con ron añejo, tocineta ahumada, chips de plátano crocante y salsa de la casa con un ligero toque picante."
+          },
+          {
+            name: "CRISPY JAM",
+            price: 32000,
+            badges: ["Popular"],
+            desc: "Pan artesanal de papa, salsa de la casa, carne asada al carbón, queso mozzarella, mermelada de tocineta y cebolla crispy."
+          },
+          {
+            name: "PEPPER BLUE",
+            price: 35000,
+            badges: ["Popular"],
+            desc: "🥖 Pan artesanal tipo brioche\n🥩 Jugosa carne de res asada al carbón\n🧀 Queso mozzarella fundido\n🥣 Salsa cremosa de queso azul\n🌶️ Pimentones rojos tatemados y flambeados en azúcar con ron añejo\n🧅 Cebolla crispy."
+          },
+          {
+            name: "Doble Bacon Cheese Burger",
+            price: 42000,
+            desc: "Pan tipo brioche artesanal, salsas de la casa, vegetales frescos, dos carnes de 150gr asadas al carbón, doble queso mozzarella, doble tocineta ahumada coronada con aro de cebolla crispy y acompañada de papas a la francesa."
+          },
+          {
+            name: "Big BBQ",
+            price: 54000,
+            desc: "Pan artesanal tipo brioche, salsa de la casa, vegetales frescos, carne americana asada al carbón, queso fundido, 1/4 de rack de costillitas BBQ ahumadas, aros de cebolla crispy artesanales, coronada con pan artesanal y más salsa de la casa."
+          },
+          {
+            name: "Adiciona de Carne Premium Asada al Carbón",
+            price: 8000,
+            desc: "Adicional para cualquiera de nuestras hamburguesas."
+          }
+        ]
+      },
+      {
+        id: "desgranados",
+        name: "Desgranados",
+        note: "Base de bollo limpio, queso costeño, papa chongo, lechuga, salsas de la casa y proteínas asadas al carbón.",
+        items: [
+          {
+            name: "Desgranado de Pollo",
+            price: 22000,
+            desc: "Filete de pechuga asada al carbón."
+          },
+          {
+            name: "Sammy's",
+            price: 25000,
+            desc: "Filete de pechuga, lomo de res, bondiola de cerdo y suiza."
+          }
+        ]
+      },
+      {
+        id: "salchipapas",
+        name: "Salchipapas",
+        note: "Base de lechuga, papas a la francesa, queso costeño, papa chongo, salsas de la casa y proteínas asadas al carbón.",
+        items: [
+          { name: "Americana", price: 15900, desc: "" },
+          { name: "Salchipapa Suiza", price: 22000, desc: "" },
+          { name: "Pollo", price: 21900, desc: "" },
+          {
+            name: "Sammy's",
+            price: 27000,
+            desc: "Filete de pechuga, lomo de res, bondiola de cerdo y suiza."
+          },
+          {
+            name: "Sammy's Recargada",
+            price: 60000,
+            desc: "2 a 3 Personas. 300 gr de papas francesas, bollo artesanal de maíz, salsas de la casa, carne de res, bondiola, filete de pechuga, salchicha suiza y chorizo ahumado asados con chimichurri de la casa, grille de pimentón y cebolla, maíz dulce, queso costeño, lechuga, papa chongo, queso mozzarella fundido coronado con una costillita BBQ ahumada."
+          },
+          {
+            name: "Adicional de Queso Fundido y Maíz Tierno",
+            price: 10000,
+            desc: ""
+          }
+        ]
+      },
+      {
+        id: "perros",
+        name: "Perros",
+        items: [
+          {
+            name: "Suizo",
+            price: 20000,
+            desc: "Pan tipo brioche asado al carbón, salchicha suiza asada al carbón, queso doble crema, lechuga, papa chongo y salsas de la casa."
+          },
+          {
+            name: "Perro Sammy's",
+            price: 18000,
+            desc: "Pan tipo brioche, salchicha americana al carbón, lechuga, queso doble crema, mermelada de tocineta, cebolla crispy y salsa de la casa."
+          },
+          {
+            name: "Pollo",
+            price: 18000,
+            desc: "Pan tipo brioche, filete de pechuga asada al carbón, papa chongo, lechuga, queso fundido con maíz tierno y salsas de la casa."
+          }
+        ]
+      },
+      {
+        id: "pollo",
+        name: "Pollo",
+        items: [
+          { name: "1/4 de Pollo Ahumado", price: 16000, desc: "" }
+        ]
+      },
+      {
+        id: "chorizo",
+        name: "Chorizo",
+        items: [
+          { name: "Chorizo de Cerdo Ahumado", price: 10000, desc: "" }
+        ]
+      },
+      {
+        id: "menu-infantil",
+        name: "Menú Infantil",
+        items: [
+          {
+            name: "Nuggets",
+            price: 25000,
+            desc: "Nuggets de pollo con papas a la francesa, jugo Hit y dulce sorpresa."
+          },
+          {
+            name: "Cheese Burger",
+            price: 25000,
+            desc: "Hamburguesa con queso, papas francesas, jugo Hit y dulce sorpresa."
+          }
+        ]
+      },
+      {
+        id: "adicionales",
+        name: "Adicionales",
+        items: [
+          { name: "Bollo adicional", price: 3000, desc: "1 bollo adicional." },
+          { name: "Cole Slaw", price: 6000, desc: "" },
+          { name: "Mazorca Dulce adicional", price: 18000, desc: "" },
+          { name: "Papas a la Francesa", price: 5000, desc: "" },
+          { name: "Maíz", price: 8000, desc: "" }
+        ]
+      },
+      {
+        id: "postres",
+        name: "Postres",
+        items: [
+          { name: "Flan de Caramelo", price: 10000, desc: "" }
+        ]
+      },
+      {
+        id: "bebidas",
+        name: "Bebidas",
+        items: [
+          { name: "Mango", price: 10000, desc: "Jugos naturales." },
+          { name: "Maracuyá", price: 10000, desc: "Jugos naturales." },
+          { name: "Limonada", price: 10000, desc: "Jugos naturales." },
+          { name: "Postobón", price: 6000, desc: "" },
+          { name: "Coca - Cola", price: 7000, desc: "" },
+          { name: "Sodas Hatsu", price: 7000, desc: "" },
+          { name: "Agua", price: 4000, desc: "" }
+        ]
+      }
+    ];
+
+    const fmtCOP = (val) => "$" + Number(val).toLocaleString("es-CO");
+
+    const buildWaLink = (text) =>
+      `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+
+    // Configurar enlaces globales
+    document.getElementById("mapsBtn").href = CONFIG.mapsUrl;
+    document.getElementById("igBtn").href = CONFIG.instagramUrl;
+    document.getElementById("waHeroBtn").href = buildWaLink(`Hola ${CONFIG.businessName}, quiero hacer un pedido.`);
+    document.getElementById("waFloatBtn").href = buildWaLink(`Hola ${CONFIG.businessName}, quiero hacer un pedido.`);
+
+    const catPillsEl = document.getElementById("catPills");
+    const menuContainerEl = document.getElementById("menuContainer");
+    const searchInputEl = document.getElementById("searchInput");
+    const searchClearEl = document.getElementById("searchClear");
+    const emptyStateEl = document.getElementById("emptyState");
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const modalBadges = document.getElementById("modalBadges");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalPriceBlock = document.getElementById("modalPriceBlock");
+    const modalWaBtn = document.getElementById("modalWaBtn");
+
+    function renderBadgesHTML(item) {
+      const list = [];
+      if (item.soldOut) list.push(`<span class="badge badge-agotado">Agotado</span>`);
+      if (item.discount) list.push(`<span class="badge badge-desc">${item.discount}</span>`);
+      if (Array.isArray(item.badges)) {
+        item.badges.forEach((b) => {
+          const cls = b.toLowerCase().includes("nuevo") ? "badge-nuevo" : "badge-popular";
+          list.push(`<span class="badge ${cls}">${b}</span>`);
+        });
+      }
+      return list.join("");
+    }
+
+    function openModal(item) {
+      modalBadges.innerHTML = renderBadgesHTML(item);
+      modalTitle.textContent = item.name;
+      modalDesc.textContent = item.desc || "Preparado al momento en Sammy's Barbecue.";
+      modalPriceBlock.innerHTML = "";
+
+      if (item.variants && item.variants.length) {
+        const wrap = document.createElement("div");
+        wrap.className = "modal-variants";
+        item.variants.forEach((v) => {
+          const row = document.createElement("div");
+          row.className = "variant-row";
+          row.innerHTML = `<span>${v.label}</span><span>${fmtCOP(v.price)}</span>`;
+          wrap.appendChild(row);
+        });
+        modalPriceBlock.appendChild(wrap);
+        modalWaBtn.href = buildWaLink(`Hola ${CONFIG.businessName}, quiero pedir: ${item.name}`);
+      } else {
+        modalPriceBlock.innerHTML = `
+          <div class="price-wrap" style="margin-bottom:4px;">
+            <span class="price" style="font-size:22px;">${fmtCOP(item.price)}</span>
+            ${item.oldPrice ? `<span class="old-price" style="font-size:15px;">${fmtCOP(item.oldPrice)}</span>` : ""}
+          </div>
+        `;
+        modalWaBtn.href = buildWaLink(
+          `Hola ${CONFIG.businessName}, quiero pedir: ${item.name} (${fmtCOP(item.price)})`
+        );
+      }
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    const openCategories = new Set();
+    const menuStatusText = document.getElementById("menuStatusText");
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const collapseAllBtn = document.getElementById("collapseAllBtn");
+
+    function updateStatusText(isSearching, totalShown) {
+      if (isSearching) {
+        menuStatusText.textContent = `${totalShown} ${totalShown === 1 ? "resultado" : "resultados"} desplegados`;
+        return;
+      }
+      const openCount = openCategories.size;
+      menuStatusText.textContent =
+        openCount === 0
+          ? "Toca una categoría para desplegar"
+          : `${openCount} de ${MENU_DATA.length} categorías abiertas`;
+    }
+
+    function renderPills() {
+      catPillsEl.innerHTML = "";
+      MENU_DATA.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (openCategories.has(cat.id) ? " active" : "");
+        btn.textContent = cat.name;
+        btn.dataset.target = cat.id;
+        btn.addEventListener("click", () => {
+          searchInputEl.value = "";
+          searchClearEl.classList.remove("visible");
+          openCategories.add(cat.id);
+          renderMenu("");
+          document.querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.dataset.target === cat.id));
+          const sec = document.getElementById(cat.id);
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        catPillsEl.appendChild(btn);
+      });
+    }
+
+    function renderMenu(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const isSearching = q.length > 0;
+      menuContainerEl.innerHTML = "";
+      let totalShown = 0;
+
+      MENU_DATA.forEach((cat) => {
+        const matchedItems = cat.items.filter((item) => {
+          if (!isSearching) return true;
+          return (
+            item.name.toLowerCase().includes(q) ||
+            (item.desc && item.desc.toLowerCase().includes(q)) ||
+            cat.name.toLowerCase().includes(q)
+          );
+        });
+
+        if (matchedItems.length === 0) return;
+        totalShown += matchedItems.length;
+
+        const isOpen = isSearching || openCategories.has(cat.id);
+        const section = document.createElement("section");
+        section.className = "category-section" + (isOpen ? " open" : "");
+        section.id = cat.id;
+
+        section.innerHTML = `
+          <button type="button" class="category-banner" aria-expanded="${isOpen}" aria-controls="body-${cat.id}">
+            <h2>${cat.name}</h2>
+            <div class="category-banner-right">
+              <span class="category-count">${matchedItems.length} ${matchedItems.length === 1 ? "opción" : "opciones"}</span>
+              <span class="category-chevron" aria-hidden="true">▾</span>
+            </div>
+          </button>
+          <div class="category-body" id="body-${cat.id}">
+            ${cat.note ? `<div class="category-note">${cat.note}</div>` : ""}
+            <div class="items-grid"></div>
+          </div>
+        `;
+
+        const banner = section.querySelector(".category-banner");
+        banner.addEventListener("click", () => {
+          const nextOpen = !section.classList.contains("open");
+          section.classList.toggle("open", nextOpen);
+          banner.setAttribute("aria-expanded", String(nextOpen));
+          if (!isSearching) {
+            if (nextOpen) openCategories.add(cat.id);
+            else openCategories.delete(cat.id);
+            document.querySelectorAll(".pill").forEach((p) => {
+              if (p.dataset.target === cat.id) p.classList.toggle("active", nextOpen);
+            });
+            updateStatusText(false, totalShown);
+          }
+        });
+
+        const grid = section.querySelector(".items-grid");
+
+        matchedItems.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "card" + (item.soldOut ? " soldout" : "");
+
+          let priceHTML = "";
+          if (item.variants && item.variants.length) {
+            const minP = Math.min(...item.variants.map((v) => v.price));
+            priceHTML = `
+              <div class="price-wrap">
+                <span class="price">Desde ${fmtCOP(minP)}</span>
+                <span class="variants-tag">Ver precios</span>
+              </div>
+            `;
+          } else {
+            priceHTML = `
+              <div class="price-wrap">
+                <span class="price">${fmtCOP(item.price)}</span>
+                ${item.oldPrice ? `<span class="old-price">${fmtCOP(item.oldPrice)}</span>` : ""}
+              </div>
+            `;
+          }
+
+          card.innerHTML = `
+            <div>
+              ${item.badges || item.discount || item.soldOut ? `<div class="badges">${renderBadgesHTML(item)}</div>` : ""}
+              <h3>${item.name}</h3>
+              ${item.desc ? `<p class="card-desc">${item.desc.replace(/\n/g, " · ")}</p>` : ""}
+            </div>
+            <div class="card-footer">
+              ${priceHTML}
+              <span class="btn-add-mini">Ver detalle</span>
+            </div>
+          `;
+
+          card.addEventListener("click", () => openModal(item));
+          grid.appendChild(card);
+        });
+
+        menuContainerEl.appendChild(section);
+      });
+
+      emptyStateEl.style.display = totalShown === 0 ? "block" : "none";
+      updateStatusText(isSearching, totalShown);
+    }
+
+    expandAllBtn.addEventListener("click", () => {
+      searchInputEl.value = "";
+      searchClearEl.classList.remove("visible");
+      MENU_DATA.forEach((c) => openCategories.add(c.id));
+      renderPills();
+      renderMenu("");
+    });
+
+    collapseAllBtn.addEventListener("click", () => {
+      searchInputEl.value = "";
+      searchClearEl.classList.remove("visible");
+      openCategories.clear();
+      renderPills();
+      renderMenu("");
+    });
+
+    searchInputEl.addEventListener("input", () => {
+      const val = searchInputEl.value;
+      searchClearEl.classList.toggle("visible", val.length > 0);
+      renderMenu(val);
+    });
+
+    searchClearEl.addEventListener("click", () => {
+      searchInputEl.value = "";
+      searchClearEl.classList.remove("visible");
+      renderMenu("");
+      searchInputEl.focus();
+    });
+
+    renderPills();
+    renderMenu("");
+  </script>
+</body>
+</html>
